@@ -1,6 +1,89 @@
 export const fpvProgramData = {
   title: "FPV Initiator Program",
-  overview: "The 12-lesson FPV Initiator program is designed to introduce students and teachers to the exciting world of flying FPV drones. Students will learn the fundamentals of drone safety, flight mechanics, and radio control. They will also gain hands-on experience repairing and flying their own FPV drone.",
+  overview: "An intensive 10-day FPV Initiator program designed to transition students from zero experience to operational FPV competency. This program follows a strict safety-first philosophy, prioritizing simulator mastery before live flight.",
+  timeline: "10-Day Intensive (March 2 - March 11, 2026)",
+  instructorManual: {
+    philosophy: {
+      corePrinciple: "No student flies a real FPV drone until simulator competency is demonstrated.",
+      objectives: [
+        "Eliminate unsafe reflexes",
+        "Build correct throttle discipline",
+        "Develop emergency instinct",
+        "Enforce safety culture",
+        "Minimize equipment damage"
+      ]
+    },
+    responsibilities: [
+      "Conduct safety briefing every week",
+      "Inspect all batteries before use",
+      "Verify radio setup before simulator",
+      "Maintain training log",
+      "Enforce no-risk flying culture",
+      "Stop unsafe behavior immediately"
+    ],
+    equipment: {
+      simulator: [
+        "Laptop/PC",
+        "FPV simulator software (Liftoff, Velocidrone)",
+        "Real transmitter"
+      ],
+      practical: [
+        "5” training quad (durable frame)",
+        "Spare props",
+        "4–6 LiPo batteries per session",
+        "LiPo charger",
+        "Cones or markers",
+        "Fire extinguisher (Class ABC minimum)",
+        "First aid kit"
+      ]
+    },
+    schedule: [
+      { day: "Day 1-2", focus: "Foundation: Correct stick discipline and throttle control." },
+      { day: "Day 3-5", focus: "Simulator Mastery: Orientation recovery and emergency reflex." },
+      { day: "Day 6-8", focus: "Practical Flight (Certified Only): LOS hovering, short FPV flights, controlled circuits." },
+      { day: "Day 9-10", focus: "Operational Development: Precision landing, obstacle navigation, 5-minute continuous flight." }
+    ],
+    certificationRequirements: [
+      "10 minutes crash-free",
+      "Clean circuit pattern",
+      "Controlled landing",
+      "Emergency disarm reflex",
+      "Orientation recovery without panic"
+    ],
+    protocols: {
+      preFlight: [
+        "Inspect frame integrity",
+        "Verify motor screws",
+        "Confirm props tight",
+        "Check antenna secure",
+        "Confirm failsafe configured",
+        "Confirm battery voltage"
+      ],
+      emergency: {
+        freezeCommand: "LEVEL AND LAND",
+        crashProcedure: [
+          "Disarm",
+          "Disconnect battery",
+          "Wait 60 seconds",
+          "Inspect frame, motors, ESC, antenna",
+          "Never re-arm damaged aircraft"
+        ]
+      }
+    },
+    safetyRules: [
+      "Never fly near people",
+      "Never ignore low voltage warnings",
+      "Never leave damaged props installed",
+      "Never allow aggressive freestyle during training"
+    ],
+    graduationRequirements: [
+      "Complete simulator certification",
+      "Fly 5 real packs clean",
+      "Demonstrate emergency landing",
+      "Show LiPo handling competency",
+      "Complete mission planning exercise"
+    ]
+  },
   modules: [
     {
       id: "fpv-m1",

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Package, Clock, Users, BookOpen, Monitor, Shield, Zap, Target, Wrench, Battery, Radio, ArrowLeft } from 'lucide-react';
+import { Package, Clock, Users, BookOpen, Monitor, Shield, Zap, Target, Wrench, Battery, Radio, ArrowLeft, CheckCircle } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { fpvProgramData } from '../data/fpvData';
 
@@ -57,7 +57,7 @@ export function FPVProgramView() {
       >
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-sm font-medium border border-blue-500/20">
           <Zap size={14} />
-          <span>New Program Available</span>
+          <span>{fpvProgramData.timeline}</span>
         </div>
         <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tight">
           FPV <span className="text-blue-500">Initiator</span> Program
@@ -66,6 +66,91 @@ export function FPVProgramView() {
           {fpvProgramData.overview}
         </p>
       </motion.div>
+
+      {/* Instructor Manual Section */}
+      <div className="grid lg:grid-cols-2 gap-8">
+        <motion.div 
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 space-y-6"
+        >
+          <div className="flex items-center gap-3 mb-6">
+            <div className="p-3 bg-red-500/10 rounded-lg text-red-500">
+              <Shield size={24} />
+            </div>
+            <h2 className="text-2xl font-bold text-white">Instructor Manual</h2>
+          </div>
+          
+          <div className="space-y-6">
+            <div>
+              <h3 className="text-sm font-semibold text-zinc-500 uppercase tracking-wider mb-2">Program Philosophy</h3>
+              <p className="text-zinc-300 text-sm italic border-l-2 border-red-500 pl-4 py-1">
+                "{fpvProgramData.instructorManual.philosophy.corePrinciple}"
+              </p>
+              <ul className="mt-4 space-y-2">
+                {fpvProgramData.instructorManual.philosophy.objectives.map((obj, idx) => (
+                  <li key={idx} className="flex items-center gap-2 text-zinc-400 text-sm">
+                    <span className="w-1 h-1 rounded-full bg-red-500" />
+                    {obj}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="pt-4 border-t border-zinc-800">
+              <h3 className="text-sm font-semibold text-zinc-500 uppercase tracking-wider mb-3">Responsibilities</h3>
+              <ul className="space-y-2">
+                {fpvProgramData.instructorManual.responsibilities.map((resp, idx) => (
+                  <li key={idx} className="flex items-start gap-3 text-zinc-300 text-sm">
+                    <CheckCircle size={14} className="text-emerald-500 mt-0.5 shrink-0" />
+                    {resp}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.div 
+          initial={{ opacity: 0, x: 20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 space-y-6"
+        >
+          <div className="flex items-center gap-3 mb-6">
+            <div className="p-3 bg-blue-500/10 rounded-lg text-blue-500">
+              <Clock size={24} />
+            </div>
+            <h2 className="text-2xl font-bold text-white">10-Day Schedule</h2>
+          </div>
+          
+          <div className="space-y-4">
+            {fpvProgramData.instructorManual.schedule.map((item, idx) => (
+              <div key={idx} className="flex gap-4 p-4 rounded-xl bg-zinc-800/50 border border-zinc-700/50">
+                <div className="font-mono text-blue-400 font-bold shrink-0 w-20">
+                  {item.day}
+                </div>
+                <div className="text-zinc-300 text-sm">
+                  {item.focus}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="pt-4 border-t border-zinc-800">
+            <h3 className="text-sm font-semibold text-zinc-500 uppercase tracking-wider mb-3">Certification Pass Requirements</h3>
+            <ul className="grid sm:grid-cols-2 gap-2">
+              {fpvProgramData.instructorManual.certificationRequirements.map((req, idx) => (
+                <li key={idx} className="flex items-center gap-2 text-zinc-400 text-xs">
+                  <Target size={12} className="text-blue-500" />
+                  {req}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </motion.div>
+      </div>
 
       {/* Modules Grid */}
       <div className="space-y-6">
